@@ -1,0 +1,19 @@
+{
+  "name": "qualifyze-saucedemo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI tests for Sauce Demo (Swag Labs)",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^26.1.1",
+    "typescript": "^5.9.3"
+  }
+}
