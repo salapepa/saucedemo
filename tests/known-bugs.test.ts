@@ -1,22 +1,17 @@
 import { customer } from "../data/customer";
 import { orderTotals, products } from "../data/products";
 import { PASSWORD, users } from "../data/users";
-import { expect, test } from "../fixtures/app.fixture";
+import { test } from "../fixtures/app.fixture";
 
-/**
- * Each test describes the correct behaviour and is expected to fail until the bug is fixed.
- * When that happens, Playwright reports "Expected to fail, but passed": remove test.fail() then.
- *
- * test.fail() is called right before the last assertion on purpose. If an earlier step breaks,
- * the test fails for real instead of being hidden behind the known bug.
- */
+// When a bug is fixed, its test turns red: remove test.fail() then.
+// Keep test.fail() right before the last check, otherwise it hides other failures.
 test.describe("Known bugs", () => {
   test("BUG-01: checkout is not available for an empty cart", async ({ shop }) => {
     await shop.header.openCart();
-    await expect(shop.cartPage.checkoutButton).toBeVisible();
+    await shop.cartPage.verifyOpened();
 
     test.fail(true, "BUG-01: an order can be placed with an empty cart");
-    await expect(shop.cartPage.checkoutButton).toBeDisabled();
+    await shop.cartPage.verifyCheckoutUnavailable();
   });
 
   test("BUG-02: item total is shown with two decimals", async ({ shop }) => {
@@ -26,21 +21,21 @@ test.describe("Known bugs", () => {
     await shop.cartPage.checkout();
     await shop.checkoutPage.fillCustomer(customer);
     await shop.checkoutPage.continue();
-    await expect(shop.checkoutPage.itemNames).toHaveCount(2);
+    await shop.checkoutPage.verifyProducts(order.map((product) => product.name));
 
     test.fail(true, "BUG-02: item total is shown as $57.980000000000004");
-    await expect(shop.checkoutPage.subtotal).toHaveText(`Item total: ${orderTotals(order).subtotal}`);
+    await shop.checkoutPage.verifySubtotal(orderTotals(order).subtotal);
   });
 
   test("BUG-03: cart is not passed on to the next user", async ({ shop }) => {
     await shop.inventoryPage.addToCart(products.backpack.name);
-    await expect(shop.header.cartBadge).toHaveText("1");
+    await shop.header.verifyCartCount(1);
     await shop.header.logout();
     await shop.loginPage.login(users.problem, PASSWORD);
-    await expect(shop.header.title).toHaveText("Products");
+    await shop.inventoryPage.verifyOpened();
 
     test.fail(true, "BUG-03: the cart survives logout and is shown to another user");
-    await expect(shop.header.cartBadge).toHaveCount(0);
+    await shop.header.verifyCartEmpty();
   });
 
   test("BUG-04: problem_user can fill in the last name", async ({ app }) => {
@@ -50,6 +45,6 @@ test.describe("Known bugs", () => {
     await app.checkoutPage.fillCustomer(customer);
 
     test.fail(true, "BUG-04: the last name is written into the First Name field");
-    await expect(app.checkoutPage.lastName).toHaveValue(customer.lastName);
+    await app.checkoutPage.verifyLastName(customer.lastName);
   });
 });

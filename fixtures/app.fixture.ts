@@ -1,12 +1,10 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base } from "@playwright/test";
 import { PASSWORD, users } from "../data/users";
 import { App } from "../pages/app";
 
 type Fixtures = {
-  /** The app, opened on the login page. */
   app: App;
-  /** The app with standard_user logged in and the catalog open. */
-  shop: App;
+  shop: App; // already logged in as standard_user
 };
 
 export const test = base.extend<Fixtures>({
@@ -17,9 +15,7 @@ export const test = base.extend<Fixtures>({
   },
   shop: async ({ app }, use) => {
     await app.loginPage.login(users.standard, PASSWORD);
-    await expect(app.header.title).toHaveText("Products");
+    await app.inventoryPage.verifyOpened();
     await use(app);
   },
 });
-
-export { expect };

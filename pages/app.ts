@@ -5,7 +5,6 @@ import { Header } from "./header.component";
 import { InventoryPage } from "./inventory.page";
 import { LoginPage } from "./login.page";
 
-/** Single entry point to all pages. */
 export class App extends BasePage {
   readonly loginPage = new LoginPage(this.page);
   readonly header = new Header(this.page);

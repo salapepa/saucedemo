@@ -10,7 +10,6 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: "https://www.saucedemo.com",
-    // Sauce Demo marks its elements with data-test, not the default data-testid
     testIdAttribute: "data-test",
     screenshot: "only-on-failure",
     trace: "retain-on-failure",

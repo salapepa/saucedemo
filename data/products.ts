@@ -9,7 +9,7 @@ export const products = {
 
 const TAX_PERCENT = 8;
 
-/** Expected order amounts. Calculated in cents to avoid floating-point errors. */
+// count in cents: 49.99 + 7.99 is not exactly 57.98 in JS
 export function orderTotals(items: Product[]) {
   const subtotal = items.reduce((sum, item) => sum + Math.round(item.price * 100), 0);
   const tax = Math.round((subtotal * TAX_PERCENT) / 100);

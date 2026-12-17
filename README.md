@@ -31,16 +31,16 @@ A failed test keeps a screenshot and a trace in the HTML report.
 
 | Folder | Contents |
 | --- | --- |
-| `tests/` | Test scenarios and assertions |
-| `pages/` | Page Objects: locators and user actions |
+| `tests/` | Test scenarios |
+| `pages/` | Page Objects: locators, user actions and checks |
 | `fixtures/` | Ready-to-use states: `app` (login page open), `shop` (standard_user logged in) |
-| `data/` | Users, products, customer data, expected totals |
+| `data/` | Users, products, customer data, expected totals, datasets for parameterised tests |
 | `docs/` | Test plan and bug report |
 | `decorators/` | `@Step`, which shows page actions as named steps in the report |
 
 ## Design decisions
 
-- **Assertions live in the tests**, actions live in the Page Objects. A test shows what it checks without opening other files.
+- **Locators and assertions live in the Page Objects**, in methods that start with `verify`. A test reads like a scenario, and a changed element is fixed in one place.
 - **Expected totals are calculated in the tests** (in cents, with 8% tax), not read from the page.
 - **Known bugs are separate tests** marked with `test.fail()`. The run stays green, and Playwright reports when a bug is fixed.
 - **No fixed waits.** The tests rely on Playwright's auto-waiting assertions.
